@@ -1,0 +1,21 @@
+const express = require("express")
+const router = express.Router()
+const controller = require("../controller/blog.controller")
+const authMiddleware = require("../middleware/auth.middleware")
+const userMiddleware = require("../middleware/user.middleware")
+
+router.post("/create-blog",authMiddleware.authMiddleware,controller.createBlog)
+router.get("/get-blog",controller.getAllBlog)
+router.get("/get-blog-count",controller.countBlog)
+router.get("/get-blog-latest",controller.getLatestBlog)
+router.get("/get-blog/:id",controller.getBlogById)
+router.delete("/delete-blog/:id",authMiddleware.authMiddleware,controller.deleteBlog)
+router.put("/update-blog/:id",authMiddleware.authMiddleware,controller.updateBlog)
+router.get("/blog-count",controller.getAllBlogCount)
+router.get("/top-blog",controller.topBlog)
+router.get("/category-blog/:category",controller.categoryBlog)
+router.get("/latest-blog/:n",controller.latestBlog)
+router.post("/blog-like",userMiddleware.userMiddleware,controller.likeBlog)
+router.get("/other-blog/:id",controller.getOtherBlog)
+
+module.exports = router
